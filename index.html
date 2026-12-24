@@ -1,192 +1,208 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="./assets/css/index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600&family=Roboto:wght@400&display=swap" rel="stylesheet">
-    <script defer src="./assets/js/index.js"></script>
-    <link rel="icon" href="./assets/images/icons-logo.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux Noël</title>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1636}
+  canvas{display:block;width:100%;height:100%}
+  button{position:fixed;right:16px;bottom:16px;padding:10px 18px;border:1px solid #ffd27a;border-radius:24px;
+    background:#0b1636cc;color:#ffe7b5;font:18px 'Berkshire Swash',cursive;cursor:pointer;display:none}
+</style>
 </head>
 <body>
-    <aside class="sidebar">
-        <a href="https://github.com/yannledenmat" target="_blank"><img src="./assets/images/icons-github.svg" alt="GitHub"></a>
-        <a href="https://www.linkedin.com/in/yann-le-denmat-8813b4260/" target="_blank"><img src="./assets/images/icons-linkedin.svg" alt="LinkedIn"></a>
-    </aside>
+<canvas id="c" role="img" aria-label="Un chien pousse une boule de neige jusqu'au sapin, puis un feu d'artifice affiche Joyeux Noël"></canvas>
+<button id="replay">Revoir l'histoire</button>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d'), btn = document.getElementById('replay');
+let W, H, D;
+function resize(){
+  D = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * D; cv.height = H * D;
+}
+addEventListener('resize', resize); resize();
 
-    <main>
-        <section id="intro">
-            <h1>Yann Le Denmat</h1>
-            <p>Alternant Développeur logiciel/application chez Sagemcom</p>
-            <img class="svg-bureau" src="./assets/images/hero-devices.svg">
-        </section>
-        <div class="presentation-box">
-            <div class="about-me">
-                <h2>Salut, moi c'est Yann !</h2>
-                <p>Je suis un passionné de développement web et logiciel, spécialisé dans plusieurs langages et technologies. Actuellement en 3ème année de BUT Informatique à l'IUT de Lannion, je travaille en alternance chez Sagemcom où j'ai l'opportunité de développer des applications performantes 
-                    et innovantes. Mon objectif est de continuer à apprendre et à progresser dans ce domaine avec pour objectif une entrée en master.</p>
-            </div>
-            <section id="skills">
-                <h2>Mes Compétences</h2>
-                <div class="skills-container">
-                    <div class="skill">
-                        <img src="./assets/images/icons8-html.svg" alt="HTML">
-                        <span>HTML</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-css.svg" alt="css">
-                        <span>CSS</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-tailwindcss.svg" alt="Tailwind">
-                        <span>Tailwind</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-js.svg" alt="JavaScript">
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-node-js.svg" alt="Node">
-                        <span>Node</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons-electron-js.png" alt="Electron JS">
-                        <span>Electron JS</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-react-native.svg" alt="React">
-                        <span>React</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-vite.svg" alt="Vite">
-                        <span>Vite</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-php.svg" alt="PHP">
-                        <span>PHP</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-symfony.svg" alt="Symfony">
-                        <span>Symfony</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-python.svg" alt="Python">
-                        <span>Python</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-sql.svg" alt="SQL">
-                        <span>SQL</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-c.svg" alt="C">
-                        <span>C</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-java.svg" alt="Java">
-                        <span>Java</span>
-                    </div>
-                    <div class="skill">
-                        <img src="./assets/images/icons8-git.svg" alt="Git">
-                        <span>Git</span>
-                    </div>
-                </div>
-            </section>
-        </div>
-       
+const rnd = (a,b) => a + Math.random() * (b - a);
+const clamp = v => Math.max(0, Math.min(1, v));
+const ease = v => v < .5 ? 4*v*v*v : 1 - Math.pow(-2*v + 2, 3) / 2;
+const lerp = (a,b,t) => a + (b - a) * t;
 
-        <section id="project">
-            <h2>Mon Projet</h2>
-            <div class="project-descr">
-                <div class="slider">
-                    <div class="slides">
-                        <div class="slide"><img src="./assets/images/image_AB.png" alt="Slide 1"></div>
-                        <div class="slide"><img src="./assets/images/image_AB_2.png" alt="Slide 2"></div>
-                        <div class="slide"><img src="./assets/images/image_AB_3.png" alt="Slide 3"></div>
-                        <div class="slide"><img src="./assets/images/image_AB_4.png" alt="Slide 4"></div>
-                        <div class="slide"><img src="./assets/images/image_AB_5.png" alt="Slide 5"></div>                    
-                        <div class="slide"><img src="./assets/images/image_AB_6.png" alt="Slide 6"></div>
-                    </div>
-                    <button class="prev" aria-label="Previous">&lt;</button>
-                    <button class="next" aria-label="Next">&gt;</button>
-                    <div class="indicators">
-                        <span class="indicator"></span>
-                        <span class="indicator"></span>
-                        <span class="indicator"></span>
-                        <span class="indicator"></span>
-                        <span class="indicator"></span>
-                        <span class="indicator"></span>
-                    </div>
-                </div>      
-                <div class="descr-text">
-                    <h2>AlhaiZ Breizh</h2>
-                    <p>
-                        Nous avons réalisé ce site web en équipe pour l'entreprise fictive AlhaiZ Breizh, reprenant un modèle comme Airbnb ou encore Booking. 
-                        Le site permet aux utilisateurs de rechercher une location à travers la Bretagne.
-                        <br><br>
-                        Nous avons utilisé différents langages: HTML/CSS, PHP, JavaScript, SQL, C.<br>
-                        Et Outils : Docker, Trello, VSCode, Figma.
-                    </p>
-                </div>          
-            </div>
-            <div class="project-list">
-                <div class="project-item">
-                    <div class="icon">🔧</div>
-                    <p>Réaliser: <br>Ce site web a été réalisé à l'aide d'un cahier des charges regroupant les différentes exigences. <br><br> AC21.01 | Élaborer et implémenter les spécifications fonctionnelles et non fonctionnelles à partir des exigences</p>
-                </div>
-                <div class="project-item">
-                    <div class="icon">⚙️</div>
-                    <p>Optimiser:<br> Nous avons pour ce site web, réalisé une structure de base de données complexe répondant aux attentes. <br><br> AC22.01 | Choisir des structures de données complexes adaptées au problème</p>
-                </div>
-                <div class="project-item">
-                    <div class="icon">💻</div>
-                    <p>Administrer:<br> Avec ce site web, nous avons développé une API. <br><br> AC23.01 | Concevoir et développer des applications communicantes</p>
-                </div>
-                <div class="project-item">
-                    <div class="icon">📊</div>
-                    <p>Gérer:<br> Nous avons manipulé un grand nombre de données, de différents types et de sources variées. <br><br> AC24.04 | Manipuler des données hétérogènes</p>
-                </div>
-                <div class="project-item">
-                    <div class="icon">📅</div>
-                    <p>Conduire: <br>Pour ce projet, nous avons travaillé avec la méthode AGILE et Trello pour nous aider dans notre gestion de projet. <br><br> AC25.04 | Définir et mettre en œuvre une démarche de suivi de projet</p>
-                </div>
-                <div class="project-item">
-                    <div class="icon">🤝</div>
-                    <p>Collaborer: <br>Nous étions 6 sur ce projet et chacun a su apporter ses compétences. <br><br> AC26.03 | Mobiliser les compétences interpersonnelles pour travailler dans une équipe informatique</p>
-                </div>
-            </div>
-        </section>
+const stars = Array.from({length:220}, () => [rnd(-600,2200), rnd(-700,450), rnd(.6,2.2), rnd(0,7)]);
+const flakes = Array.from({length:180}, () => [Math.random(), Math.random(), rnd(1,3), rnd(.02,.07)]);
+const houses = [[500,625,70],[585,590,62],[655,555,56],[800,560,60],[870,600,72],[955,635,64],[590,665,78],[800,670,74]];
+let parts = [], t0 = null, last = 0, exploded = false, nextRocket = 0;
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Je suis toujours prêt à discuter de nouvelles opportunités ou de projets intéressants. N'hésitez pas à me contacter !</p>
-            <div>
-                <a href="mailto:yann.ledenmat@etudiant.univ-rennes.fr">Envoyer un email</a>
-                <a href="./assets/docs/CV_2024-09-06_Yann_LE DENMAT.pdf" class="cv-button" download><svg stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="none" d="M0 0h24v24H0z" stroke="none"></path>
-                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path>
-                    <path d="M7 11l5 5l5 -5"></path>
-                    <path d="M12 4l0 12"></path>
-                </svg>Télécharger Mon CV</a>
-            </div>
-        </section>
-    </main>
-    <footer>
-        <div class="footer-top">
-            <div class="footer-left">
-                <h2>YANN LE DENMAT</h2>
-            </div>
-            <div class="footer-right">
-                <h3>Contact : </h3>
-                <a href="https://github.com/yannledenmat" target="_blank"><img src="./assets/images/icons-github.svg" alt="GitHub"></a>
-                <a href="https://www.linkedin.com/in/yann-le-denmat-8813b4260/" target="_blank"><img src="./assets/images/icons-linkedin.svg" alt="LinkedIn"></a>
-            </div>
-        </div>
-        <hr>
-        <div class="footer-bottom">
-            <p>&copy; 2025 Yann Le Denmat. Tous droits réservés.</p>
-        </div>
-    </footer>    
+function poly(color, pts){
+  g.fillStyle = color; g.beginPath();
+  pts.forEach((p,i) => i ? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1]));
+  g.closePath(); g.fill();
+}
+function disc(x,y,r,color){ g.fillStyle = color; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); }
+function oval(x,y,rx,ry,color,rot=0){ g.fillStyle = color; g.beginPath(); g.ellipse(x,y,rx,ry,rot,0,7); g.fill(); }
+function glow(x,y,r,color){
+  const gr = g.createRadialGradient(x,y,0,x,y,r);
+  gr.addColorStop(0,color); gr.addColorStop(1,'transparent');
+  g.fillStyle = gr; g.fillRect(x-r,y-r,r*2,r*2);
+}
+function mountain(x,y,w,color){
+  poly(color, [[x-w,800],[x,y],[x+w,800]]);
+  const k = .22, h = (800-y)*k;
+  poly('#dbe6ff', [[x,y],[x+w*k,y+h],[x+w*k*.45,y+h*.8],[x,y+h*1.15],[x-w*.1,y+h*.78],[x-w*k,y+h]]);
+}
+function pine(x,y,h){
+  for(let i=0;i<3;i++){
+    const top = y - h + i*h*.22, w = h*(.18 + i*.07);
+    poly('#123c3f', [[x,top],[x+w,top+h*.45],[x-w,top+h*.45]]);
+  }
+}
+function house(x,y,s,lit,i){
+  const h = s*.65;
+  g.fillStyle = i%2 ? '#6d3f45' : '#4d3a5e'; g.fillRect(x-s/2, y-h, s, h);
+  poly('#eef4ff', [[x-s*.66,y-h+4],[x,y-h-s*.5],[x+s*.66,y-h+4]]);
+  const on = clamp(lit);
+  if(on) glow(x, y-h*.45, s*1.1, `rgba(255,185,80,${.45*on})`);
+  g.fillStyle = on ? `rgba(255,214,120,${on})` : '#1c2343';
+  for(const dx of [-.3,.1]) g.fillRect(x+s*dx, y-h*.72, s*.2, s*.2);
+}
+function tree(x,t,party){
+  g.fillStyle = '#5a3825'; g.fillRect(x-18,720,36,45);
+  for(let i=0;i<4;i++){
+    const top = 390 + i*68, w = 70 + i*32;
+    poly('#14594a', [[x,top],[x+w,top+135],[x-w,top+135]]);
+    for(let j=0;j<6;j++){
+      const bx = x - w*.75 + j*w*.3, by = top + 112 + Math.sin(j/5*Math.PI)*12;
+      const col = ['#ff4d5e','#ffd35c','#5cc8ff'][(i+j)%3];
+      if(party){ glow(bx,by,22,col+'99'); }
+      disc(bx,by,6, party && Math.sin(t*5+i+j*2) > -.4 ? col : '#8b2f45');
+    }
+  }
+  if(party) glow(x,388,55,'#ffe08a');
+  g.fillStyle = '#ffd35c'; g.beginPath();
+  for(let i=0;i<10;i++){
+    const a = i*Math.PI/5 - Math.PI/2, r = i%2 ? 10 : 25;
+    g.lineTo(x + Math.cos(a)*r, 388 + Math.sin(a)*r);
+  }
+  g.fill();
+}
+function dog(x,y,t,moving){
+  g.save(); g.translate(x,y);
+  const step = moving ? Math.sin(t*11)*11 : 0;
+  g.strokeStyle = '#b8742f'; g.lineWidth = 11; g.lineCap = 'round';
+  [[-30,step],[-14,-step],[18,-step],[32,step]].forEach(([lx,s]) => {
+    g.beginPath(); g.moveTo(lx,-30); g.lineTo(lx+s,-5); g.stroke();
+  });
+  g.beginPath(); g.moveTo(-38,-45); g.quadraticCurveTo(-62,-55,-58+Math.sin(t*14)*9,-78); g.stroke();
+  oval(0,-38,45,24,'#d99245');
+  oval(12,-30,24,13,'#f7e3c1');
+  oval(42,-62,25,23,'#d99245', .2);
+  oval(62,-55,17,11,'#f7e3c1');
+  disc(76,-58,5,'#241a1a');
+  disc(50,-70,3.5,'#241a1a');
+  oval(29,-68,9,20,'#8a4f22', .45);
+  g.strokeStyle = '#e63b4a'; g.lineWidth = 9;
+  g.beginPath(); g.moveTo(22,-52); g.lineTo(46,-40); g.stroke();
+  g.beginPath(); g.moveTo(24,-49); g.quadraticCurveTo(5,-48,-6,-60+Math.sin(t*9)*6); g.stroke();
+  g.restore();
+}
+function snowball(x,r,rot){
+  const y = 764 - r;
+  disc(x,y,r,'#f4f8ff');
+  g.save(); g.translate(x,y); g.rotate(rot);
+  for(const [a,d] of [[0,.6],[1.9,.4],[3.3,.68],[4.8,.5]]) disc(Math.cos(a)*r*d, Math.sin(a)*r*d, r*.11, '#cbd9f3');
+  g.restore();
+}
+function burst(x,y,colors,n,speed,grav){
+  for(let i=0;i<n;i++){
+    const a = rnd(0,7), v = rnd(.2,1)*speed;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:rnd(.35,.7),g:grav,
+      c:colors[i%colors.length],r:grav>200 ? rnd(3,11) : rnd(2,3.5)});
+  }
+}
+
+function frame(now){
+  if(t0 === null) t0 = now;
+  const t = (now - t0)/1000, dt = Math.min(.05, (now - last)/1000 || 0);
+  last = now;
+
+  const zoom = ease(clamp((t-4)/3.5));
+  const roll = ease(clamp((t-7.8)/7));
+  const smash = clamp((t-14.8)/.5);
+  const r = lerp(20,95,roll);
+  const bx = lerp(lerp(330,1140,roll), 1320, smash*smash);
+
+  g.setTransform(D,0,0,D,0,0);
+  const sky = g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#081030'); sky.addColorStop(1,'#35549a');
+  g.fillStyle = sky; g.fillRect(0,0,W,H);
+
+  // caméra : serrée sur le village, puis plan large (suit la boule sur petit écran)
+  const s = Math.min(W/800, H/900), half = W/s/2;
+  const wideX = half >= 800 ? 800 : Math.max(half, Math.min(1600-half, t > 15 ? 1300 : bx+100));
+  const camX = lerp(730, wideX, zoom), camY = lerp(590,450,zoom), k = s*lerp(2,1,zoom);
+  g.translate(W/2,H/2); g.scale(k,k); g.translate(-camX,-camY);
+
+  for(const [x,y,sr,p] of stars){ g.globalAlpha = .5 + .5*Math.sin(t*2+p); disc(x,y,sr,'#fff'); }
+  g.globalAlpha = 1;
+  glow(1330,130,150,'#fff5cc55'); disc(1330,130,45,'#fff3c4');
+  [[-300,330,550],[250,230,520],[820,190,560],[1500,290,560],[2000,350,500]]
+    .forEach(m => mountain(m[0],m[1],m[2],'#27407a'));
+  oval(730,760,520,230,'#8ea6d8');
+  for(const [x,y,h] of [[330,700,100],[420,660,85],[1040,680,110],[1120,720,90],[725,545,75]]) pine(x,y,h);
+  g.fillStyle = '#5a4a66'; g.fillRect(712,475,36,80);
+  poly('#eef4ff', [[705,478],[730,420],[755,478]]);
+  disc(730,500,8, t>3 ? '#ffd678' : '#1c2343');
+  houses.forEach((h,i) => house(h[0],h[1],h[2], (t - .6 - i*.35)*1.5, i));
+  // guirlande du village
+  for(let i=0;i<=30;i++){
+    const x = 500 + i*15, y = 690 + Math.sin((i%10)/10*Math.PI)*14;
+    if(t > 2.5 + i*.04) { glow(x,y,11,'#ffd35caa'); disc(x,y,3,['#ff4d5e','#ffd35c','#7dffb0'][i%3]); }
+  }
+  g.fillStyle = '#dce7fc'; g.fillRect(-1500,750,4600,1500);
+
+  const boom = t >= 15.3;
+  tree(1320,t,boom);
+  if(boom && !exploded){
+    exploded = true;
+    burst(1290,660,['#ffffff','#dce7fc'],220,520,420);
+  }
+  if(!boom){
+    dog(Math.min(bx, 1140) - r - 62, 765, t, t > 7.8 && t < 14.8);
+    snowball(bx, r, bx/r);
+  } else dog(1010, 765 - Math.abs(Math.sin(t*5))*22, t, false);
+
+  if(boom && t > nextRocket){
+    nextRocket = t + rnd(.35,.8);
+    const pals = [['#ff4d5e','#ffb3ba'],['#ffd35c','#fff1bd'],['#5cc8ff','#fff'],['#7dffb0','#fff'],['#e28bff','#fff']];
+    burst(camX + rnd(-.8,.8)*Math.min(half,700), rnd(80,380), pals[Math.random()*5|0], 80, 260, 90);
+  }
+  parts = parts.filter(p => (p.life -= p.decay*dt) > 0);
+  for(const p of parts){
+    p.x += p.vx*dt; p.y += p.vy*dt; p.vy += p.g*dt; p.vx *= .985;
+    g.globalAlpha = p.life; disc(p.x,p.y,p.r,p.c);
+  }
+  g.globalAlpha = 1;
+
+  // neige et message, en coordonnées écran
+  g.setTransform(D,0,0,D,0,0);
+  for(const [x,y,sr,v] of flakes)
+    disc((x*W + Math.sin(t+y*20)*15 + W)%W, ((y + t*v)%1)*H, sr, '#ffffffbb');
+  const a = clamp((t-16)/1.5);
+  if(a){
+    const size = Math.min(W/6.5, H/7, 150);
+    g.globalAlpha = a; g.textAlign = 'center';
+    g.font = `${size}px 'Berkshire Swash', cursive`;
+    g.shadowColor = '#ffb52e'; g.shadowBlur = 30; g.fillStyle = '#fff1c9';
+    g.fillText('Joyeux Noël', W/2, H*.22);
+    g.shadowBlur = 0; g.globalAlpha = 1;
+  }
+  if(t > 18) btn.style.display = 'block';
+  requestAnimationFrame(frame);
+}
+btn.onclick = () => { t0 = null; parts = []; exploded = false; nextRocket = 0; btn.style.display = 'none'; };
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>
