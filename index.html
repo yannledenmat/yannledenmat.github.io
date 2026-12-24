@@ -182,12 +182,42 @@ function tree(x,t,party){
   gift(x+112,46,50,'#8b4fc7','#ffd35c');
   gift(x+4,44,30,'#ffd35c','#e63b4a');
 }
+function ane(x,y,dir,robe,t,dec){
+  oval(x, y+1, 55, 8, '#8ea6d877');
+  g.save(); g.translate(x,y); g.scale(dir,1);
+  g.strokeStyle = robe; g.lineWidth = 11; g.lineCap = 'round';
+  for(const lx of [-32,-17,15,30]){
+    g.beginPath(); g.moveTo(lx,-45); g.lineTo(lx,-6); g.stroke();
+    disc(lx,-5,6,'#33241f');
+  }
+  g.lineWidth = 5; g.beginPath(); g.moveTo(-42,-62);
+  g.quadraticCurveTo(-60,-52,-56+Math.sin(t*3+dec)*7,-30); g.stroke();
+  disc(-56+Math.sin(t*3+dec)*7,-28,6,'#2a1d1a');
+  oval(0,-55,46,25,robe);
+  g.translate(0, Math.sin(t*2+dec)*3);
+  poly(robe, [[22,-62],[36,-103],[58,-92],[46,-50]]);
+  g.strokeStyle = '#2a1d1a'; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(24,-70); g.lineTo(38,-104); g.stroke();
+  for(const [ex,a] of [[40,-.25],[55,.3]]){
+    oval(ex,-124,7,23,robe,a); oval(ex,-124,3,16,'#d9a7a0',a);
+  }
+  oval(57,-92,24,17,robe,.35);
+  oval(75,-82,14,12,'#e8ded2');
+  disc(80,-84,2.5,'#2a1d1a');
+  disc(56,-97,5,'#fff'); disc(57,-97,3,'#17171f');
+  g.strokeStyle = '#e63b4a'; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(31,-78); g.lineTo(52,-66); g.stroke();
+  disc(42,-66,6,'#ffd35c');
+  g.restore();
+}
 function dog(x,y,t,o){
-  const ph = x/13, run = o.moving;
-  oval(x+5, y+1, 55, 8, '#8ea6d855');
+  const ph = x/7, run = o.moving, b = o.beauceron;
+  oval(x+3, y+1, b ? 40 : 28, b ? 6 : 4, '#8ea6d855');
   g.save(); g.translate(x, y - (run ? Math.abs(Math.sin(ph))*5 : Math.sin(t*3)*1.2));
   if(o.push) g.rotate(.09);
-  const black = '#17171f', white = '#f7f7fb';
+  const taille = b ? .725 : .5;
+  g.scale(taille,taille);
+  const black = '#17171f', white = b ? '#bd6f30' : '#f7f7fb';
   g.lineCap = 'round';
   [[-30,0],[-14,Math.PI],[18,Math.PI/2],[32,Math.PI*1.5]].forEach(([lx,off]) => {
     const stepx = run ? Math.sin(ph+off)*15 : 0, lift = run ? Math.max(0,Math.cos(ph+off))*12 : 0;
@@ -199,19 +229,20 @@ function dog(x,y,t,o){
   const tx = -58 + Math.sin(t*(o.joy ? 22 : 9))*(o.joy ? 16 : 9);
   g.strokeStyle = black; g.lineWidth = 15;
   g.beginPath(); g.moveTo(-38,-45); g.quadraticCurveTo(-62,-55,tx,-78); g.stroke();
-  disc(tx,-78,8,white);
+  disc(tx,-78,8, b ? black : white);
   oval(0,-38,45,24,black);
   oval(24,-35,21,19,white);
   g.save(); g.translate(0, o.head);
   oval(42,-62,25,23,black,.2);
-  oval(52,-68,6,19,white,.6);
+  if(b) disc(44,-77,4.5,white); else oval(52,-68,6,19,white,.6);
   oval(62,-55,18,12,white);
   disc(77,-58,5,black);
   disc(45,-68,5,white); disc(46,-68,3,'#5a3418');
-  oval(28 - (run ? 3 : 0), -72 + (run ? Math.sin(ph*2)*3 : 0), 9, 20, '#2c2c38', run ? .8 : .45);
+  if(b) poly(black, [[20,-70],[25,-108],[43,-82]]);
+  else oval(28 - (run ? 3 : 0), -72 + (run ? Math.sin(ph*2)*3 : 0), 9, 20, '#2c2c38', run ? .8 : .45);
   if(o.tongue) oval(66,-42+Math.sin(t*12)*2,5,9,'#ff7b93',-.2);
   g.restore();
-  g.strokeStyle = '#e63b4a'; g.lineWidth = 9;
+  g.strokeStyle = b ? '#2f7de1' : '#e63b4a'; g.lineWidth = 9;
   g.beginPath(); g.moveTo(22,-52); g.lineTo(46,-40); g.stroke();
   g.beginPath(); g.moveTo(24,-49); g.quadraticCurveTo(5,-48,-6,-60+Math.sin(t*9)*6); g.stroke();
   g.restore();
@@ -341,18 +372,22 @@ function frame(now){
     exploded = true;
     burst(1290,660,['#ffffff','#dce7fc'],220,520,420);
   }
+  ane(1545,768,-1,'#24242c',t,2);  // noir
+  ane(1175,792,1,'#8a5a36',t,0);   // marron
+  ane(1460,796,-1,'#9a9ca6',t,4);  // gris
   // sillon laissé dans la neige
   if(pushX > 335){
     g.strokeStyle = '#b9cbee'; g.lineWidth = 7; g.lineCap = 'round';
     g.beginPath(); g.moveTo(330,766); g.lineTo(pushX,766); g.stroke();
   }
-  const stopX = lerp(330,1040,1) - lerp(20,95,.85) - 70;
+  const stopX = lerp(330,1040,1) - lerp(20,95,.85) - 35;
   if(!boom){
-    const dx = vol ? stopX + Math.sin(clamp((t-13.8)/.4)*Math.PI)*22 : pushX - r - 70;
+    const dx = vol ? stopX + Math.sin(clamp((t-13.8)/.4)*Math.PI)*22 : pushX - r - 35;
     const head = pushing ? 6 + clamp((65-r)/45)*16 : 0;
     dog(dx, 765, t, {moving:pushing, push:pushing, head, tongue:(t > 11 && t < 12), joy:(t > 11 && t < 12)});
+    dog(dx-105, 767, t+.4, {beauceron:true, moving:pushing, head:0, tongue:true});
     snowball(bx, r, bx/r, hop);
-    if(t > 11.1 && t < 12) bulle(dx+95, 645, 'Ouaf !');
+    if(t > 11.1 && t < 12) bulle(dx+55, 690, 'Ouaf !');
     if(pushing && Math.random() < .6)
       parts.push({x:pushX-r*.5, y:760, vx:rnd(-110,-20), vy:rnd(-130,-30), g:420,
         life:1, decay:rnd(1.2,2), r:rnd(2,5), c:'#fff'});
@@ -360,7 +395,8 @@ function frame(now){
     const go = ease(clamp((t-15.6)/1.4)), saut = t > 17 ? Math.abs(Math.sin(t*5))*34 : 0;
     const dx = lerp(stopX,1010,go);
     dog(dx, 765 - saut, t, {moving:go > 0 && go < 1, head:-saut*.15, tongue:true, joy:true});
-    if(t > 17 && t % 3 < 1) bulle(dx+95, 640, 'Ouaf !');
+    dog(dx-105, 767 - (t > 17 ? Math.abs(Math.cos(t*5))*26 : 0), t+.4, {beauceron:true, moving:go > 0 && go < 1, head:0, tongue:true, joy:true});
+    if(t > 17 && t % 3 < 1) bulle(dx+55, 685, 'Ouaf !');
   }
   if(boom && t > nextRocket){
     nextRocket = t + rnd(.35,.8);
